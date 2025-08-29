@@ -378,9 +378,9 @@ export default function Game({ team1, team2, onGameOver, onRestart }) {
       </div>
 
       {/* Three Column Layout */}
-      <div className="game-layout">
+      <main className="game-layout">
         {/* Left Column - Game Log */}
-        <div className="game-log">
+        <section className="game-log">
           <h3>Game Log</h3>
           <div className="game-log-content">
             {gameState.playByPlay.slice().reverse().map((play, index) => (
@@ -391,20 +391,20 @@ export default function Game({ team1, team2, onGameOver, onRestart }) {
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Middle Column - Baseball Field */}
-        <div className="baseball-field">
+        <section className="baseball-field">
           <div className="diamond">
             {renderBase(0, gameState.bases[0])}
             {renderBase(1, gameState.bases[1])}
             {renderBase(2, gameState.bases[2])}
             <div className="home-plate"></div>
           </div>
-        </div>
+        </section>
 
         {/* Right Column - Box Score */}
-        <div className="box-score">
+        <section className="box-score">
           <h3>Box Score</h3>
           
           {/* Box Score Header with Labels */}
@@ -447,8 +447,8 @@ export default function Game({ team1, team2, onGameOver, onRestart }) {
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }

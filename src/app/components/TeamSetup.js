@@ -12,10 +12,10 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
   };
 
   return (
-    <div className="team-setup">
+    <main className="team-setup">
       {/* Team 1 */}
-      <div className="team-card">
-        <div className="team-title">Team 1</div>
+      <section className="team-card">
+        <h1 className="team-title">Team 1</h1>
         <input
           type="text"
           placeholder="Team Name"
@@ -24,7 +24,7 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
           className="team-name-input"
         />
         
-        <div className="player-header">
+        <section className="player-header">
           <div className="player-row-header">
             <span className="player-number">#</span>
             <span>Name</span>
@@ -32,9 +32,9 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
             <span className="stat-label">OBP</span>
             <span className="stat-label">SLG</span>
           </div>
-        </div>
+        </section>
         
-        <div>
+        <section>
           {team1.players.map((player, idx) => (
             <div className="player-row" key={idx}>
               <span className="player-number">{idx + 1}</span>
@@ -68,12 +68,12 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
               />
             </div>
           ))}
-        </div>
-      </div>
+        </section>
+      </section>
       
       {/* Team 2 */}
-      <div className="team-card">
-        <div className="team-title">Team 2</div>
+      <section className="team-card">
+        <h1 className="team-title">Team 2</h1>
         <input
           type="text"
           placeholder="Team Name"
@@ -82,7 +82,7 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
           className="team-name-input"
         />
         
-        <div className="player-header">
+        <section className="player-header">
           <div className="player-row-header">
             <span className="player-number">#</span>
             <span>Name</span>
@@ -90,9 +90,9 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
             <span className="stat-label">OBP</span>
             <span className="stat-label">SLG</span>
           </div>
-        </div>
+        </section>
         
-        <div>
+        <section>
           {team2.players.map((player, idx) => (
             <div className="player-row" key={idx}>
               <span className="player-number">{idx + 1}</span>
@@ -126,8 +126,8 @@ export default function TeamSetup({ team1, setTeam1, team2, setTeam2 }) {
               />
             </div>
           ))}
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </main>
   );
 }

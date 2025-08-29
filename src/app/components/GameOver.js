@@ -6,7 +6,7 @@ export default function GameOver({ gameState, team1, team2, onRestart, onNewGame
       'Tie';
 
   return (
-    <div className="game-over">
+    <main className="game-over">
       <h2>Game Over!</h2>
       <p className="final-score">
         Final Score: {team1.name || 'Team 1'} {gameState.score[0]} - {gameState.score[1]} {team2.name || 'Team 2'}
@@ -15,7 +15,7 @@ export default function GameOver({ gameState, team1, team2, onRestart, onNewGame
         {winner === 'Tie' ? "It's a tie!" : `${winner} wins!`}
       </p>
       
-      <div className="game-over-buttons">
+      <section className="game-over-buttons">
         <button
           onClick={onRestart}
           className="restart-btn"
@@ -28,7 +28,7 @@ export default function GameOver({ gameState, team1, team2, onRestart, onNewGame
         >
           New Teams
         </button>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

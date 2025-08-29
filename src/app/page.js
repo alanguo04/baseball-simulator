@@ -65,19 +65,19 @@ export default function Home() {
             setTeam2={(team2) => setTeams({ ...teams, team2 })}
           />
           
-          <div className="create-game-container">
+          <section className="create-game-container">
             <button
               onClick={handleCreateGame}
               className="create-btn"
             >
               Create Game
             </button>
-          </div>
+          </section>
         </>
       )}
 
       {gameCreated && !gameState && (
-        <div className="container">
+        <section className="container">
           
           <Game 
             team1={teams.team1} 
@@ -94,11 +94,11 @@ export default function Home() {
               Reset Teams
             </button>
           </div>
-        </div>
+        </section>
       )}
 
       {gameState && (
-        <div className="container">
+        <section className="container">
           <GameOver 
             gameState={gameState}
             team1={teams.team1}
@@ -106,7 +106,7 @@ export default function Home() {
             onRestart={handleRestart}
             onNewGame={handleNewGame}
           />
-        </div>
+        </section>
       )}
     </div>
   );
