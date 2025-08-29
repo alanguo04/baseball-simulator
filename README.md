@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Baseball Simulator
 
-## Getting Started
+A web-based baseball game simulator built with Next.js and React.
 
-First, run the development server:
+## Running the Site
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies: `npm install`
+2. Run development server: `npm run dev`
+3. Open [http://localhost:3000](http://localhost:3000)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Video
+[https://drive.google.com/file/d/1rD2SSb6DPZjhOOZ-k13foyf9ozEkBBMk/view?usp=drive_link]
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Features
+- Team setup with player statistics
+- Realistic baseball simulation
+- Responsive design
+- Baseball-themed color palette
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Explanation of calculations
+AVG is batting average. It is a percentage of how many at bats they get a hit. OBP is on base percentage. It is percentage of hits + walks / at bats. SLG is bases / at bats.
 
-## Learn More
+So pretend someone gets a walk, a double, and an out. Out of 3 at bats, they got 1 hit so their AVG is 0.33. They walked and hit twice, so their OBP is 0.66. They got 2 bases out of 3 at bats, so their slugging is 0.66.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Note
+Walk is pretty much treated as a single, so to baseball enthusiasts, it is mistakingly considered an at-bat, and also advances all runners regardless of if a base is empty. 

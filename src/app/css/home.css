@@ -1,0 +1,593 @@
+/* Hide baseball image in header on small screens */
+@media (max-width: 600px) {
+  .header-baseball-img {
+    display: none !important;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #F8F6F0;
+  color: #2D5A27;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  background: #F8F6F0;
+  border-bottom: 2px solid #8B4513;
+  padding: 1rem 0;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.2);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2D5A27;
+}
+
+.info-btn {
+  background: #8B4513;
+  color: #F8F6F0;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.info-btn:hover {
+  background: #2D5A27;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(30, 58, 138, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #8B4513;
+}
+
+.modal-close:hover {
+  color: #2D5A27;
+}
+
+.modal h2 {
+  color: #2D5A27;
+  margin-bottom: 1rem;
+}
+
+.modal p, .modal li {
+  color: #2D5A27;
+}
+
+/* Team Setup */
+.team-setup {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+  min-width: 300px;
+}
+
+.team-title {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #2D5A27;
+}
+
+.team-name-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid #8B4513;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  background: #F8F6F0;
+  color: #2D5A27;
+}
+
+.team-name-input:focus {
+  outline: none;
+  border-color: #1E3A8A;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+}
+
+.player-header {
+  margin-bottom: 1rem;
+}
+
+.player-row-header {
+  display: grid;
+  grid-template-columns: 30px 1fr 60px 60px 60px;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #8B4513;
+}
+
+.stat-label {
+  text-align: center;
+}
+
+.player-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 60px 60px 60px;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.player-number {
+  font-weight: 600;
+  color: #8B4513;
+  text-align: center;
+}
+
+.player-input {
+  padding: 0.25rem;
+  border: 1px solid #8B4513;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  background: #F8F6F0;
+  color: #2D5A27;
+}
+
+.player-input:focus {
+  outline: none;
+  border-color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+}
+
+.create-btn {
+  background: #2D5A27;
+  color: #F8F6F0;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin: 1rem auto;
+  display: block;
+}
+
+.create-btn:hover {
+  background: #1E3A8A;
+}
+
+/* Game Interface */
+.game-header {
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  margin: 1rem 0;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+  padding: 1rem;
+}
+
+.game-score {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #2D5A27;
+}
+
+.game-status {
+  text-align: center;
+  color: #8B4513;
+}
+
+.game-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.game-btn {
+  background: #1E3A8A;
+  color: #F8F6F0;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.game-btn:hover {
+  background: #2D5A27;
+}
+
+.game-btn:disabled {
+  background: #8B4513;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.game-log {
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+}
+
+.game-log h3 {
+  margin-bottom: 1rem;
+  color: #2D5A27;
+}
+
+.log-entry {
+  padding: 0.5rem;
+  border-bottom: 1px solid #8B4513;
+  font-size: 0.875rem;
+  color: #2D5A27;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.baseball-field {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.diamond {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  transform: rotate(45deg);
+  border: 3px solid #8B4513;
+  background: #2D5A27;
+}
+
+.base {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #8B4513;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  background: #F8F6F0;
+  color: #2D5A27;
+  transition: all 0.3s;
+}
+
+.base.occupied {
+  background: #1E3A8A;
+  color: #F8F6F0;
+  border-color: #2D5A27;
+}
+
+.base.first {
+  top: -15px;
+  right: -15px;
+}
+
+.base.second {
+  top: -15px;
+  transform: translateX(-50%);
+}
+
+.base.third {
+  bottom: -15px;
+  left: -15px;
+}
+
+.home-plate {
+  width: 20px;
+  height: 20px;
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/* Box Score */
+.box-score {
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+}
+
+.box-score h3 {
+  margin-bottom: 1rem;
+  color: #2D5A27;
+}
+
+/* Box Score Header */
+.box-score-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid #8B4513;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #2D5A27;
+}
+
+.player-name-label {
+  flex: 1;
+}
+
+.stats-labels {
+  display: flex;
+  gap: 1rem;
+  min-width: 120px;
+}
+
+.stats-labels span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.team-stats {
+  margin-bottom: 1.5rem;
+}
+
+.team-name {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #2D5A27;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #8B4513;
+}
+
+.player-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  color: #2D5A27;
+  padding: 0.25rem 0;
+}
+
+.player-name {
+  flex: 1;
+  font-size: 0.8rem;
+}
+
+.player-stats {
+  display: flex;
+  gap: 1rem;
+  min-width: 120px;
+}
+
+.player-stats span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Game Over */
+.game-over {
+  text-align: center;
+  background: #F8F6F0;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+  margin: 2rem 0;
+}
+
+.game-over h2 {
+  color: #2D5A27;
+  margin-bottom: 1rem;
+}
+
+.final-score {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #2D5A27;
+}
+
+.winner-announcement {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #2D5A27;
+}
+
+.game-over p {
+  color: #2D5A27;
+}
+
+.game-over-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.restart-btn {
+  background: #8B4513;
+  color: #F8F6F0;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.restart-btn:hover {
+  background: #2D5A27;
+}
+
+.new-game-btn {
+  background: #2D5A27;
+  color: #F8F6F0;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.new-game-btn:hover {
+  background: #1E3A8A;
+}
+
+/* Modal Styles */
+.modal-intro {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: #2D5A27;
+}
+
+.modal-instructions {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+  line-height: 1.6;
+  color: #2D5A27;
+}
+
+.modal-conclusion {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: #2D5A27;
+}
+
+/* Game Controls */
+.next-play-btn {
+  background-color: #2D5A27 !important;
+  font-size: 1.1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Game Log */
+.game-log-content {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.runs-scored {
+  color: #2D5A27;
+}
+
+/* Container Styles */
+.create-game-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.reset-teams-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .baseball-field {
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+  
+  .team-setup {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .team-card {
+    min-width: 280px;
+  }
+  
+  .player-row, .player-row-header {
+    grid-template-columns: 25px 1fr 50px 50px 50px;
+    gap: 0.25rem;
+  }
+  
+  .game-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stats-labels, .player-stats {
+    min-width: 100px;
+    gap: 0.5rem;
+  }
+}

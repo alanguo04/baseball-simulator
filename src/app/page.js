@@ -1,95 +1,113 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { useState } from "react";
+import Header from "./components/Header";
+import TeamSetup from "./components/TeamSetup";
+import Game from "./components/Game";
+import GameOver from "./components/GameOver";
+import "./css/home.css";
+
+function getDefaultPlayers() {
+  return Array.from({ length: 9 }, (_, i) => ({
+    name: `Player ${i + 1}`,
+    avg: "0.300",
+    obp: "0.400",
+    slg: "0.500",
+  }));
+}
+
+function getDefaultTeams() {
+  return {
+    team1: {
+      name: "Home Team",
+      players: getDefaultPlayers()
+    },
+    team2: {
+      name: "Away Team", 
+      players: getDefaultPlayers()
+    }
+  };
+}
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [teams, setTeams] = useState(getDefaultTeams());
+  const [gameCreated, setGameCreated] = useState(false);
+  const [gameState, setGameState] = useState(null);
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+  const handleCreateGame = () => {
+    setGameCreated(true);
+    setGameState(null);
+  };
+
+  const handleGameOver = (finalGameState) => {
+    setGameState(finalGameState);
+  };
+
+  const handleRestart = () => {
+    setGameState(null);
+  };
+
+  const handleNewGame = () => {
+    setGameCreated(false);
+    setGameState(null);
+    setTeams(getDefaultTeams());
+  };
+
+  return (
+    <div>
+      <Header />
+      
+      {!gameCreated && (
+        <>
+          <TeamSetup 
+            team1={teams.team1} 
+            setTeam1={(team1) => setTeams({ ...teams, team1 })}
+            team2={teams.team2} 
+            setTeam2={(team2) => setTeams({ ...teams, team2 })}
+          />
+          
+          <div className="create-game-container">
+            <button
+              onClick={handleCreateGame}
+              className="create-btn"
+            >
+              Create Game
+            </button>
+          </div>
+        </>
+      )}
+
+      {gameCreated && !gameState && (
+        <div className="container">
+          
+          <Game 
+            team1={teams.team1} 
+            team2={teams.team2} 
+            onGameOver={handleGameOver}
+            onRestart={handleRestart}
+          />
+
+          <div className="reset-teams-container">
+            <button
+              onClick={handleNewGame}
+              className="game-btn"
+            >
+              Reset Teams
+            </button>
+          </div>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      )}
+
+      {gameState && (
+        <div className="container">
+          <GameOver 
+            gameState={gameState}
+            team1={teams.team1}
+            team2={teams.team2}
+            onRestart={handleRestart}
+            onNewGame={handleNewGame}
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </div>
+      )}
     </div>
   );
 }
